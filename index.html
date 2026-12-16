@@ -344,9 +344,11 @@ fetch('audio/smit.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>{clipData=a})
 const speak=async()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A||!clipData&&!clipBuf)return giggle();ac=ac||new A();await ac.resume();
  if(!clipBuf)clipBuf=await new Promise((ok,no)=>ac.decodeAudioData(clipData.slice(0),ok,no));
  if(clipSrc)try{clipSrc.stop()}catch(e){}
- const s=ac.createBufferSource(),g=ac.createGain(),d=clipBuf.duration,f=Math.min(1.2,d*.4),t=ac.currentTime+.02;
- s.buffer=clipBuf;g.gain.setValueAtTime(1,t);g.gain.setValueAtTime(1,t+d-f);g.gain.linearRampToValueAtTime(0,t+d);
- s.connect(g);g.connect(ac.destination);s.start(t);clipSrc=s}catch(e){giggle()}};
+ const skip=.028,s=ac.createBufferSource(),g=ac.createGain(),d=clipBuf.duration-skip,f=Math.min(1.2,d*.4),t=ac.currentTime;
+ s.buffer=clipBuf;g.gain.value=1;g.gain.setValueAtTime(1,t+d-f);g.gain.linearRampToValueAtTime(0,t+d);
+ s.connect(g);g.connect(ac.destination);s.start(t,skip);clipSrc=s}catch(e){giggle()}};
+// wake the sound system on the first touch anywhere, so the clip starts at full volume straight away
+addEventListener('pointerdown',()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();ac.resume();if(clipData&&!clipBuf)ac.decodeAudioData(clipData.slice(0),b=>{clipBuf=b},()=>{})}catch(e){}},{once:true});
 for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{b.closest('.peek')?speak():giggle();const m=b.closest('.mascot,.peek');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
 // checklist memory (this phone only)
 let saved={};try{saved=JSON.parse(localStorage.getItem('jsl-ck')||'{}')}catch(e){}
