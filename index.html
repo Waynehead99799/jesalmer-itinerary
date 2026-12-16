@@ -224,7 +224,7 @@ const days=[
   ['~7:15 AM','Sunrise on the dunes','Sun comes up about 7:25 AM. Coldest hour — jacket and blanket.'],
   ['8:30 AM','Buffet breakfast','At the camp.'],
   ['9:45 AM','Camp check-out','Confirm the time with the camp.',{k:'bk'}],
-  ['10:00 AM','Leave for Ahmedabad','Top up fuel in Jaisalmer. No leftover alcohol in the car — Gujarat is dry.'],
+  ['10:00 AM','Leave for Ahmedabad','Top up fuel in Jaisalmer.'],
   ['~1:00 PM','Lunch — Choudhary Hotel, Barmer','40 min. Swap drivers.',{k:'dr',tag:'~3 h',map:'Choudhary Hotel and Restaurant Jaisalmer Radhanpur Rd Barmer'}],
   ['~4:00 PM','Sanchore — tea','Jay Jagadmba Highway Hotel. Petrol in town if needed. 20 min.',{k:'dr',tag:'2 h 20',map:'Jay Jagadmba Highway Hotel Barmer Rd Sanchore'}],
   ['~6:20 PM','Tea & snacks — Deep Restaurant, near Deesa','20 min. Swap drivers.',{k:'dr',tag:'2 h',map:'Deep restaurant & deep parlour Santalpur Palanpur Hwy Deesa'}],
@@ -247,7 +247,7 @@ const dayHtml=d=>`<section id="v-${d.id}" hidden>
   <div class="tl">${d.rows.map(r=>item(r,d.id)).join('')}</div>
  </div></section>`;
 
-const todo=[['t1','Call the hotel','Ask for early check-in on Fri (~7:50 AM). Fix the voucher: departure 19 Dec, not 18.'],['t2','Border e-pass for all 6','shritanotmatamandirtrust.com, or at the BSF desk at Tanot.'],['t3','Ask the camp','Exact location, check-in/out times, and whether we can bring our own drinks.'],['t4','Car check','Full tank, tyre pressure, spare, papers.']];
+const todo=[['t1','Call the hotel','Ask for early check-in on Fri (~7:50 AM). Fix the voucher: departure 19 Dec, not 18.'],['t2','Border e-pass for all 6','shritanotmatamandirtrust.com, or at the BSF desk at Tanot.'],['t3','Ask the camp','Exact location and check-in/out times.'],['t4','Car check','Full tank, tyre pressure, spare, papers.']];
 const pack=[['p1','Original ID for all 6','border pass, hotel, camp'],['p2','Car papers & licence','border checkpoints'],['p3','Warm jacket + thermals','nights under 10°C, colder on the dunes'],['p4','Scarf & sunglasses','sand and sun'],['p5','Sunscreen & lip balm','dry air'],['p6','Cash','little network near the border'],['p7','Power bank & car charger','long road days'],['p8','Water & snacks','for the drives'],['p9','Clove mix cigarette pack & lighter','for the road and the camp']];
 const eat=[['dalbaati','Dal baati churma','Baked wheat balls, dal, sweet crumble'],['kersangri','Ker sangri','Desert beans and berries, tangy and spicy'],['kachori','Pyaaz kachori','Crisp onion-filled breakfast pastry'],['lassi','Makhaniya lassi','Thick, sweet, with a layer of cream']];
 const ck=a=>`<ul class="ck panel">${a.map(x=>`<li><label><input type="checkbox" id="${x[0]}"><span><b>${x[1]}</b><small>${x[2]}</small></span></label></li>`).join('')}</ul>`;
@@ -280,7 +280,7 @@ const meals=[
  ['Dinner · Fri','Fort-view rooftop, 7:15 PM · paneer, ker sangri, gatte',[P('Pol Haveli Rooftop','Near Hanuman Chauraha · 4.9★ · shuts 10:30 PM · order from the veg menu','Pol Haveli Rooftop Restaurant Jaisalmer'),P('The Roof Lounge','Alternative · Gadisar Rd, fort view · 4.9★ (590)','The Roof Lounge Gadisar Rd Jaisalmer'),P('OTR – On The Road','Alternative · pure veg · 4.7★ (1,884) · till 11 PM','OTR On The Road Restaurant Jaisalmer'),P('Green Park Restaurant','Alternative · pure veg · 4.4★ (3,326) · till 11:30 PM','Green Park Restaurant Jaisalmer')]],
  ['Sat on the road','Ramgarh both ways',[P('Ramgarh market','Kachori and chai going, simple thali coming back','Ramgarh Jaisalmer Rajasthan')]],
 ];
-const drink=[['Buy on Fri, ~3:35 PM','For both nights. Shops shut at 8 PM and open ~10 AM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.'],['Check with the camp','Ask if our own bottles are fine at the tent. Keep them in bags at the hotel reception.'],['Nothing back to Gujarat','Dry state, cars are checked at the border. Finish it or leave it.']];
+const drink=[['Buy on Fri, ~3:35 PM','For both nights. Shops shut at 8 PM and open ~10 AM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.']];
 const rows2=a=>`<ul class="ck panel">${a.map(x=>`<li class="pl2"><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ul>`;
 const food=`<section id="v-food" hidden>
  <div class="hero"><img src="img/food-dalbaati.jpg" alt="A dal baati churma thali"><div class="cap"><div class="when">All vegetarian</div><h2>Eat & drink</h2><p>Where to eat, what to buy, and drinks in the room and at the tent.</p></div></div>

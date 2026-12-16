@@ -1,4 +1,4 @@
-const V='jaisalmer-v15';
+const V='jaisalmer-v17';
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","img/city.jpg","img/fort.jpg","img/haveli.jpg","img/hero.jpg","img/lake.jpg","img/safari.jpg","img/tanot.jpg","img/food-lassi.jpg","img/food-dalbaati.jpg","img/food-kersangri.jpg","img/food-kachori.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
