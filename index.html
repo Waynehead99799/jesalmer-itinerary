@@ -141,6 +141,17 @@ section:not([hidden]){animation:in .28s ease}
 .meal>small{margin-bottom:10px}
 .ck li.pl2{padding:12px 0}
 .ck li.pl2 b{display:block;font-size:16px;font-weight:700}
+.mascot{display:flex;align-items:flex-end;gap:12px;background:#140f26;color:#fff;border-radius:18px;padding:8px 14px 0;margin-top:14px;overflow:hidden}
+.mascot img{width:60px;flex:none;transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite}
+.mascot div{padding-bottom:10px}
+.mascot b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.mascot span{display:block;font-size:13.5px;color:#d5cbe8;margin-top:3px}
+.mascot button{all:unset;flex:none;line-height:0;cursor:pointer;border-radius:12px}
+.mascot button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mascot.lol img{animation:lol .9s}
+@keyframes lol{10%,30%,50%,70%{transform:translateY(-4px) rotate(-5deg) scale(1.06)}20%,40%,60%,80%{transform:translateY(0) rotate(5deg) scale(1.06)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.mascot img,.mascot.lol img{animation:none}}
 /* bottom tabs */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
@@ -168,30 +179,31 @@ const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=[
  {id:'thu',when:'Thu 17 Dec · night',title:'Overnight drive',img:'city',alt:'Golden sandstone houses of Jaisalmer',
-  note:'About 550 km and 9¾ hours of driving on Google Maps, plus an hour of stops. Four short stops to freshen up; petrol is optional at Sanchore.',
-  legs:[['Ahmedabad → Unjha','112 km'],['→ Deesa','58 km'],['→ Sanchore','93 km'],['→ Barmer','139 km'],['→ Jaisalmer','147 km']],
+  note:'About 540 km and 9½ hours of driving on Google Maps, plus an hour of stops. All four stops are on the left side of the road, so no crossing. Petrol is optional at Sanchore.',
+  legs:[['Ahmedabad → Sidhpur','105 km'],['→ Deesa','62 km'],['→ Sanchore','81 km'],['→ Barmer side','111 km'],['→ Jaisalmer','180 km']],
   rows:[
   ['7:30 PM','Dinner at home','Drivers: nap in the afternoon.'],
   ['9:00 PM','Leave Ahmedabad','Full tank, tyre pressure, spare checked.'],
-  ['~11:10 PM','Stop 1 — New Chaudhary Hotel, near Unjha','Quick tea, washroom and smoke break. Listed open 24 hours (4.2★). 10 min.',{k:'dr',tag:'2 h 10',map:'New Chaudhary Hotel Brahmanwada Palanpur Mehsana highway Unjha'}],
-  ['~12:25 AM','Stop 2 — Deep Restaurant, near Deesa','Tea and washroom. Listed open 24 hours (4.2★, 660 reviews). 15 min. Swap drivers.',{k:'dr',tag:'1 h',map:'Deep restaurant & deep parlour Santalpur Palanpur Hwy Deesa'}],
-  ['~2:40 AM','Stop 3 — Jay Jagadmba Highway Hotel, Sanchore','Chai, washroom, stretch. Listed open 24 hours (4.3★). 20 min. Swap drivers. Petrol is optional: 24-hour pumps are in town just before it.',{k:'dr',tag:'2 h',map:'Jay Jagadmba Highway Hotel Barmer Rd Sanchore'}],
-  ['~5:20 AM','Stop 4 — Choudhary Hotel, Barmer','Chai and washroom. Listed open 24 hours (4.8★). 15 min. Last stop before Jaisalmer — little is open after this.',{k:'dr',tag:'2 h 20',map:'Choudhary Hotel and Restaurant Jaisalmer Radhanpur Rd Barmer'}],
+  ['~11:05 PM','Stop 1 — Rameshwar Mahadev Dhaba, before Sidhpur','On the left. Quick tea, washroom and smoke break. Veg, listed open 24 hours (3.9★). 10 min.',{k:'dr',tag:'2 h 05',map:'Rameshwar Mahadev dhaba Ahmedabad Palanpur Highway Sidhpur'}],
+  ['~12:20 AM','Stop 2 — Bansi Kathiyawadi Hotel, Deesa','On the left. Tea and washroom. Listed open 24 hours (4.0★, 489 reviews). 15 min. Swap drivers.',{k:'dr',tag:'1 h 05',map:'BANSI Kathiyawadi hotel NH 27 Deesa'}],
+  ['~2:20 AM','Stop 3 — Jay Jagadmba Highway Hotel, Sanchore','On the left. Chai, washroom, stretch. Listed open 24 hours (4.3★). 20 min. Swap drivers. Petrol is optional: 24-hour pumps are in town just before it.',{k:'dr',tag:'1 h 45',map:'Jay Jagadmba Highway Hotel Barmer Rd Sanchore'}],
+  ['~4:30 AM','Stop 4 — Shree Kishan Highway Hotel, before Barmer','On the left. Chai and washroom. Listed open 24 hours (4.6★, only 19 reviews). 15 min. Last stop: almost 3 hours to Jaisalmer from here. Backup on the right side, in Barmer: Choudhary Hotel.',{k:'dr',tag:'1 h 50',map:'Shree Kishan Highway Hotel NH 68 Lolati Hait Barmer'}],
  ]},
  {id:'fri',when:'Fri 18 Dec',title:'Sleep, then the Golden City',img:'fort',alt:'Golden walls and bastions of Jaisalmer Fort',alt2:1,
-  note:'No long drives today. The fort, haveli and dinner are a 10-minute walk from the hotel.',
+  note:'No long drives today. Car jobs in the morning; after check-in everything is a short walk.',
   rows:[
-  ['~7:50 AM','Reach Hotel Jaisal Palace','Ask for early check-in.',{k:'dr',tag:'2 h 15',map:'Hotel Jaisal Palace Jaisalmer'}],
-  ['7:50–12','Gap: room opens at 12 PM','About 4 hours. Call the hotel before leaving to ask for early check-in (may cost a little). If not possible: leave bags, breakfast, then the lake — it is 2 km away and best in the morning.',{k:'gap'}],
+  ['~7:40 AM','Reach Hotel Jaisal Palace','Ask for early check-in.',{k:'dr',tag:'2 h 50',map:'Hotel Jaisal Palace Jaisalmer'}],
+  ['7:40–12','Gap: room opens at 12 PM','A bit over 4 hours. Call the hotel before leaving to ask for early check-in (may cost a little). If not possible: leave bags, breakfast, the lake, then the drinks and fuel run.',{k:'gap'}],
   ['8:30 AM','Breakfast','Freshen up at the hotel first. Pyaaz kachori and chai.'],
-  ['9:30 AM','Gadisar Lake','7 minutes by car. Easy walk on the ghats, boating. No climbing.',{img:'lake',map:'Gadisar Lake Jaisalmer',todo:['Pedal or row boat on the lake','Photos at the Tilon ki Pol gateway','Feed the catfish from the ghats','Walk round to the small temples']}],
-  ['~11:00 AM','Check-in, then sleep','As soon as a room is ready. Sleep till 2:30 PM. This is what keeps the next two days fun.',{k:'bk'}],
+  ['9:30 AM','Gadisar Lake','7 minutes by car. Easy walk on the ghats, boating. No climbing. About an hour.',{img:'lake',map:'Gadisar Lake Jaisalmer',todo:['Pedal or row boat on the lake','Photos at the Tilon ki Pol gateway','Feed the catfish from the ghats','Walk round to the small temples']}],
+  ['10:45 AM','Car run: drinks and a full tank','The Liquor Mart, Station Rd — same road as the lake, opens 10 AM. Buy for both nights: we leave before shops open tomorrow. Pay the printed MRP. Also soda, water, cups, namkeen. Fill the tank on the way back; few pumps past Ramgarh.',{map:'The Liquor Mart Jaisalmer Station Rd DRD Circle'}],
+  ['~11:45 AM','Back to the hotel, check in','As soon as a room is ready, 12 PM at the latest. Park the car — the rest of today is on foot. Sleep till 2:15 PM.',{k:'bk',map:'Hotel Jaisal Palace Jaisalmer'}],
   ['2:45 PM','Late lunch — Riddhi Siddhi','8-minute walk. Dal baati churma thali. Alternatives in the Food tab.',{map:'Riddhi Siddhi Restaurant Dedansar Rd Jaisalmer'}],
-  ['3:35 PM','Car run: drinks and a full tank','The Liquor Mart, Station Rd — 3.4 km, 8 min by car. Shops shut at 8 PM and we leave before they open tomorrow. Pay the printed MRP. Also soda, water, cups, namkeen. Fill the tank on the way back; few pumps past Ramgarh.',{map:'The Liquor Mart Jaisalmer Station Rd DRD Circle'}],
-  ['4:10 PM','Patwon ki Haveli','7-minute walk from the hotel. 45 minutes is enough: photos outside, then the one museum haveli (Kothari’s) up to the roof.',{img:'haveli',map:'Patwon ki Haveli Jaisalmer',todo:['Photos of the five carved fronts from the lane','Mirror-work rooms in the museum haveli','Roof for a view of the fort','Turbans, puppets and bags at the stalls outside']}],
-  ['5:00 PM','Jaisalmer Fort','Walk the lanes up to the ramparts.',{img:'fort',map:'Jaisalmer Fort',todo:['Walk in through the four big gates','Dussehra Chowk and the palace front','Cannon point for the view over the city','Shop the lanes: leather, mirror-work, silver','Stay for the sunset from a rooftop café']}],
+  ['3:45 PM','Patwon ki Haveli','A short walk. 45 minutes is enough: photos outside, then the one museum haveli (Kothari’s) up to the roof.',{img:'haveli',map:'Patwon ki Haveli Jaisalmer',todo:['Photos of the five carved fronts from the lane','Mirror-work rooms in the museum haveli','Roof for a view of the fort','Turbans, puppets and bags at the stalls outside']}],
+  ['4:45 PM','Jaisalmer Fort','10-minute walk from the haveli. Walk the lanes up to the ramparts.',{img:'fort',map:'Jaisalmer Fort',todo:['Walk in through the four big gates','Dussehra Chowk and the palace front','Cannon point for the view over the city','Shop the lanes: leather, mirror-work, silver','Stay for the sunset from a rooftop café']}],
   ['~5:55 PM','Sunset from the fort','Rooftop café on the west wall.'],
-  ['7:15 PM','Dinner — Pol Haveli Rooftop','11-minute walk from the hotel. Fort lit up in front. Veg menu. Eat properly, the drinks come after. Alternatives in the Food tab.',{map:'Pol Haveli Rooftop Restaurant Jaisalmer'}],
+  ['~6:45 PM','Walk down from the fort','Browse the lanes on the way out. No need to go back to the hotel.'],
+  ['7:15 PM','Dinner — Pol Haveli Rooftop','A short walk, 750 m from the hotel. Fort lit up in front. Veg menu. Eat properly, the drinks come after. Alternatives in the Food tab.',{map:'Pol Haveli Rooftop Restaurant Jaisalmer'}],
   ['8:45 PM','Back to the hotel','Ask reception for ice and glasses. Pay the hotel bill now.',{map:'Hotel Jaisal Palace Jaisalmer'}],
   ['9:00 PM','Drinks in the room','Everyone in the family room, music low. Wrap up by 11.',{k:'nt'}],
   ['11:00 PM','Sleep','Alarm at 6:15 AM — we drive at 7.'],
@@ -211,27 +223,27 @@ const days=[
   ['~2:45 PM','Camp check-in','Dhol, aarti, tilak, welcome drink. Rest in the tent.',{k:'bk'}],
   ['~4:15 PM','Tea & snacks',''],
   ['~4:45 PM','Camel safari to sunset point','Sun goes down about 5:55 PM.',{img:'safari',todo:['Camel ride over the dunes to sunset point','Photos in Rajasthani turbans and dress','Jeep ride on the dunes, if you want (extra)','Sit on the ridge for the sunset']}],
-  ['~6:15 PM','First round at the tent','After the safari, chairs outside the tent. Namkeen with it — dinner is two hours away.',{k:'nt'}],
+  ['~6:20 PM','First round at the tent','Back from the safari just after sunset. Chairs outside the tent, namkeen with it — dinner is two hours away.',{k:'nt'}],
   ['~7:00 PM','Folk dance, music, bonfire',''],
   ['~8:30 PM','Rajasthani buffet dinner','Veg.'],
   ['~9:30 PM','DJ night & group dance',''],
   ['~10:30 PM','Drinks at the tent, under the stars','Ask the camp for ice and glasses. Jackets on.',{k:'nt'}],
  ]},
  {id:'sun',when:'Sun 20 Dec',title:'Sunrise, then home',img:'safari',alt:'Camels crossing the Sam sand dunes',alt2:1,
-  note:'About 577 km and 10¼ hours of driving on Google Maps, plus 1 h 20 of stops. Three stops.',
-  legs:[['Sam → Barmer','189 km'],['→ Sanchore','139 km'],['→ Deesa','93 km'],['→ Ahmedabad','156 km']],
+  note:'About 582 km and 10¼ hours of driving on Google Maps, plus 1½ hours of stops. Three stops, all on the left side going home, and a fuel top-up.',
+  legs:[['Sam → Barmer','189 km'],['→ Sanchore','150 km'],['→ Deesa','87 km'],['→ Ahmedabad','156 km']],
   rows:[
   ['~7:15 AM','Sunrise on the dunes','Sun comes up about 7:25 AM. Coldest hour — jacket and blanket.'],
   ['8:30 AM','Buffet breakfast','At the camp.'],
   ['9:45 AM','Camp check-out','Confirm the time with the camp.',{k:'bk'}],
-  ['10:00 AM','Leave for Ahmedabad','Top up fuel in Jaisalmer.'],
-  ['~1:00 PM','Lunch — Choudhary Hotel, Barmer','40 min. Swap drivers.',{k:'dr',tag:'~3 h',map:'Choudhary Hotel and Restaurant Jaisalmer Radhanpur Rd Barmer'}],
-  ['~4:00 PM','Sanchore — tea','Jay Jagadmba Highway Hotel. Petrol in town if needed. 20 min.',{k:'dr',tag:'2 h 20',map:'Jay Jagadmba Highway Hotel Barmer Rd Sanchore'}],
-  ['~6:20 PM','Tea & snacks — Deep Restaurant, near Deesa','20 min. Swap drivers.',{k:'dr',tag:'2 h',map:'Deep restaurant & deep parlour Santalpur Palanpur Hwy Deesa'}],
-  ['~9:35 PM','Home in Ahmedabad','',{k:'dr',tag:'~3 h'}],
+  ['10:00 AM','Leave for Ahmedabad','Top up fuel in Jaisalmer, about 10 minutes.'],
+  ['~1:10 PM','Lunch — Choudhary Hotel, Barmer','On the left. 40 min. Swap drivers.',{k:'dr',tag:'~3 h',map:'Choudhary Hotel and Restaurant Jaisalmer Radhanpur Rd Barmer'}],
+  ['~4:15 PM','Tea — Hotel Suman Patel, Sanchore','On the left (3.9★, 525 reviews). Petrol in town if needed. 20 min.',{k:'dr',tag:'2 h 25',map:'Hotel Suman patel Sanchore'}],
+  ['~6:30 PM','Tea & snacks — Deep Restaurant, near Deesa','On the left. 20 min. Swap drivers.',{k:'dr',tag:'1 h 50',map:'Deep restaurant & deep parlour Santalpur Palanpur Hwy Deesa'}],
+  ['~9:45 PM','Home in Ahmedabad','',{k:'dr',tag:'~3 h'}],
  ]},
 ];
-const km={thu:'~550 km · 9¾ h',fri:'~10 km · all in town',sat:'~300 km · 5 h',sun:'~577 km · 10¼ h'};
+const km={thu:'~540 km · 9½ h',fri:'~10 km · all in town',sat:'~300 km · 5 h',sun:'~582 km · 10¼ h'};
 const tabs=[['prep','Prep',I.list],['thu','Thu','17'],['fri','Fri','18'],['sat','Sat','19'],['sun','Sun','20'],['food','Food',I.fork]];
 
 const base={thu:17,fri:18,sat:19,sun:20};
@@ -247,19 +259,20 @@ const dayHtml=d=>`<section id="v-${d.id}" hidden>
   <div class="tl">${d.rows.map(r=>item(r,d.id)).join('')}</div>
  </div></section>`;
 
-const todo=[['t1','Call the hotel','Ask for early check-in on Fri (~7:50 AM). Fix the voucher: departure 19 Dec, not 18.'],['t2','Border e-pass for all 6','shritanotmatamandirtrust.com, or at the BSF desk at Tanot.'],['t3','Ask the camp','Exact location and check-in/out times.'],['t4','Car check','Full tank, tyre pressure, spare, papers.']];
+const todo=[['t1','Call the hotel','Ask for early check-in on Fri (~7:40 AM). Fix the voucher: departure 19 Dec, not 18.'],['t2','Border e-pass for all 6','shritanotmatamandirtrust.com, or at the BSF desk at Tanot.'],['t3','Ask the camp','Exact location and check-in/out times.'],['t4','Car check','Full tank, tyre pressure, spare, papers.']];
 const pack=[['p1','Original ID for all 6','border pass, hotel, camp'],['p2','Car papers & licence','border checkpoints'],['p3','Warm jacket + thermals','nights under 10°C, colder on the dunes'],['p4','Scarf & sunglasses','sand and sun'],['p5','Sunscreen & lip balm','dry air'],['p6','Cash','little network near the border'],['p7','Power bank & car charger','long road days'],['p8','Water & snacks','for the drives'],['p9','Clove mix cigarette pack & lighter','for the road and the camp']];
 const eat=[['dalbaati','Dal baati churma','Baked wheat balls, dal, sweet crumble'],['kersangri','Ker sangri','Desert beans and berries, tangy and spicy'],['kachori','Pyaaz kachori','Crisp onion-filled breakfast pastry'],['lassi','Makhaniya lassi','Thick, sweet, with a layer of cream']];
 const ck=a=>`<ul class="ck panel">${a.map(x=>`<li><label><input type="checkbox" id="${x[0]}"><span><b>${x[1]}</b><small>${x[2]}</small></span></label></li>`).join('')}</ul>`;
-const bars=[['Thu',549],['Fri',10],['Sat',301],['Sun',577]];
+const bars=[['Thu',539],['Fri',10],['Sat',301],['Sun',582]];
 
 const prep=`<section id="v-prep" hidden>
  <div class="hero"><img src="img/hero.jpg" alt="A camel resting on the sand dunes at sunset"><div class="cap"><div class="when" id="count">Leaving Thu 17 Dec, 9 PM</div><h1>Jaisalmer, 17–20 Dec</h1><p>Six of us, our own car. Rest first, border when fresh, dunes to finish.</p></div></div>
  <div class="pad">
   <div class="sum home"><a href="#thu"><b>17</b><span>Thu</span><small>Night drive</small></a><a href="#fri"><b>18</b><span>Fri</span><small>Lake, fort</small></a><a href="#sat"><b>19</b><span>Sat</span><small>Border, camp</small></a><a href="#sun"><b>20</b><span>Sun</span><small>Home</small></a></div>
+  <div class="mascot"><button type="button" class="smit" aria-label="Make Smit giggle"><img src="img/doodle-smit.webp" alt="Doodle of Smit in a turban, waving with a cup of chai"></button><div><b>Smit is ready</b><span>Chai in hand, bag packed. Tap him for a giggle.</span></div></div>
   <h3 class="sec">Before Thursday</h3>${ck(todo)}
   <h3 class="sec">Driving per day</h3>
-  <div class="panel bars">${bars.map((b,i)=>`<div><b>${b[0]}</b><span><i style="width:${Math.max(3,b[1]/577*100)}%"></i>${Object.values(km)[i]}</span></div>`).join('')}</div>
+  <div class="panel bars">${bars.map((b,i)=>`<div><b>${b[0]}</b><span><i style="width:${Math.max(3,b[1]/582*100)}%"></i>${Object.values(km)[i]}</span></div>`).join('')}</div>
   <h3 class="sec">Where we sleep</h3>
   <div class="stay">
    <div class="panel"><b>Hotel Jaisal Palace</b><div class="io"><div>Check-in Fri<strong>12:00 PM</strong></div><div>Check-out Sat<strong>by 11 AM</strong></div></div><p>Res no. 7340025200 · 1 Deluxe + 1 Family room</p><a class="chip" style="margin-top:10px;text-decoration:none" href="https://g.co/kgs/jmdMRw">${I.pin}Open map</a></div>
@@ -268,7 +281,7 @@ const prep=`<section id="v-prep" hidden>
   <h3 class="sec">Pack</h3>${ck(pack)}
   <h3 class="sec">Eat</h3><div class="eat">${eat.map(e=>`<figure><img src="img/food-${e[0]}.jpg" alt="${e[1]}"><figcaption><b>${e[1]}</b>${e[2]}</figcaption></figure>`).join('')}</div><div class="chips" style="padding:0;margin-top:10px"><span class="chip">Also: ghotua laddoo, the Jaisalmer sweet</span></div>
   <div class="foot"><p>“~” = planned, not booked. Drive times are approximate. Distances and drive times are from Google Maps, checked 16 Dec. Sunset about 5:55 PM, sunrise about 7:25 AM.</p>
-  <p>Photos: Wikimedia Commons — Vijay.dhankahr28, Suresh Godara, Clément Bardot, Akhilesh Pareek, Ashwin Kumar, WikiPanti, Dinesh Valke, Antoine Taveneaux; food by Reema Jalihal, AKSHRAJJODHA, Mdsmds0, Vivekpat30. CC BY-SA.</p></div>
+  <p>Photos: Wikimedia Commons — Vijay.dhankahr28, Suresh Godara, Clément Bardot, Akhilesh Pareek, Ashwin Kumar, WikiPanti, Dinesh Valke; food by Reema Jalihal, AKSHRAJJODHA, Mdsmds0, Vivekpat30. CC BY-SA.</p></div>
  </div></section>`;
 
 
@@ -280,19 +293,20 @@ const meals=[
  ['Dinner · Fri','Fort-view rooftop, 7:15 PM · paneer, ker sangri, gatte',[P('Pol Haveli Rooftop','Near Hanuman Chauraha · 4.9★ · shuts 10:30 PM · order from the veg menu','Pol Haveli Rooftop Restaurant Jaisalmer'),P('The Roof Lounge','Alternative · Gadisar Rd, fort view · 4.9★ (590)','The Roof Lounge Gadisar Rd Jaisalmer'),P('OTR – On The Road','Alternative · pure veg · 4.7★ (1,884) · till 11 PM','OTR On The Road Restaurant Jaisalmer'),P('Green Park Restaurant','Alternative · pure veg · 4.4★ (3,326) · till 11:30 PM','Green Park Restaurant Jaisalmer')]],
  ['Sat on the road','Ramgarh both ways',[P('Ramgarh market','Kachori and chai going, simple thali coming back','Ramgarh Jaisalmer Rajasthan')]],
 ];
-const drink=[['Buy on Fri, ~3:35 PM','For both nights. Shops shut at 8 PM and open ~10 AM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.']];
+const drink=[['Buy on Fri, ~10:45 AM','For both nights, straight after the lake. Shops open ~10 AM and shut at 8 PM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.']];
 const rows2=a=>`<ul class="ck panel">${a.map(x=>`<li class="pl2"><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ul>`;
 const food=`<section id="v-food" hidden>
  <div class="hero"><img src="img/food-dalbaati.jpg" alt="A dal baati churma thali"><div class="cap"><div class="when">All vegetarian</div><h2>Eat & drink</h2><p>Where to eat, what to buy, and drinks in the room and at the tent.</p></div></div>
  <div class="pad">
-  <div class="sum"><div class="chips"><span class="chip g">${I.moon}Fri · in the room</span><span class="chip g">${I.moon}Sat · at the tent</span><span class="chip">Buy Fri 3:35 PM</span></div></div>
+  <div class="sum"><div class="chips"><span class="chip g">${I.moon}Fri · in the room</span><span class="chip g">${I.moon}Sat · at the tent</span><span class="chip">Buy Fri 10:45 AM</span></div></div>
   <h3 class="sec">Buying the drinks</h3>
   <div class="panel"><b style="font-size:17px;font-weight:800">The Liquor Mart</b><p style="font-size:14.5px;color:var(--soft);margin:4px 0 10px">Station Rd, near DRD Circle · 4.3★ · opens 10 AM. Alternative: English Wine Shop, Mohangarh Rd.</p><a class="chip" style="text-decoration:none" href="${M('The Liquor Mart Jaisalmer Station Rd DRD Circle')}">${I.pin}Open map</a></div>
   <div style="height:12px"></div>${rows2(drink)}
   <h3 class="sec">The two nights</h3>
+  <div class="mascot" style="margin:0 0 12px"><button type="button" class="smit" aria-label="Make Smit giggle"><img src="img/doodle-smit.webp" alt="Doodle of Smit in a turban, waving with a cup"></button><div><b>Smit’s on bar duty</b><span>Friday in the room, Saturday at the tent.</span></div></div>
   <div class="stay">
    <div class="panel dark"><b>Fri · in the hotel room</b><p>Dinner out first at 7:15. Back by 8:45, drinks in the family room from 9 to 11. Ice and glasses from reception.</p></div>
-   <div class="panel dark"><b>Sat · at the tent</b><p>First round at 6:15 after the camel safari, dinner at 8:30, DJ night, then back to the tent under the stars.</p></div>
+   <div class="panel dark"><b>Sat · at the tent</b><p>First round at 6:20 after the camel safari, dinner at 8:30, DJ night, then back to the tent under the stars.</p></div>
   </div>
   <h3 class="sec">Where to eat · all vegetarian</h3>
   ${meals.map(m=>`<div class="panel meal"><b>${m[0]}</b><small>${m[1]}</small>${m[2].join('')}</div>`).join('')}
@@ -301,6 +315,18 @@ const food=`<section id="v-food" hidden>
 document.getElementById('app').innerHTML=prep+food+days.map(dayHtml).join('');
 document.getElementById('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}" id="tab-${t[0]}">${t[2][0]=='<'?t[2]:`<b>${t[2]}</b>`}${t[1]}</a>`).join('');
 
+// tap Smit: giggle (made in the browser, no sound file) and a wobble
+let ac=null;
+const giggle=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();ac.resume();
+ let t=ac.currentTime+.03;const n=6+Math.floor(Math.random()*3);
+ for(let i=0;i<n;i++){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+  const p=(540-i*26)*(.95+Math.random()*.1);
+  o.type='sawtooth';o.frequency.setValueAtTime(p*1.3,t);o.frequency.exponentialRampToValueAtTime(p*.78,t+.1);
+  f.type='bandpass';f.frequency.value=i%2?1500:1050;f.Q.value=2.5;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
+  o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.13);t+=.125+i*.008}
+}catch(e){}};
+for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{giggle();const m=b.closest('.mascot');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
 // checklist memory (this phone only)
 let saved={};try{saved=JSON.parse(localStorage.getItem('jsl-ck')||'{}')}catch(e){}
 for(const c of document.querySelectorAll('.ck input')){c.checked=!!saved[c.id];c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('jsl-ck',JSON.stringify(saved))}catch(e){}})}
