@@ -157,8 +157,13 @@ section:not([hidden]){animation:in .28s ease}
 .peek .smit img{width:84px;animation:peek 3.2s ease-in-out infinite}
 .peek.lol .smit img{animation:lol .9s}
 @keyframes peek{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0)}}
+.b{position:relative}
+.onc{all:unset;position:absolute;right:14px;top:-74px;width:60px;line-height:0;cursor:pointer;z-index:2}
+.onc img{width:60px;aspect-ratio:auto;transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite;filter:none}
+.onc:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.lol .onc img{animation:lol .9s}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
-@media(prefers-reduced-motion:reduce){.mascot img,.mascot.lol img,.peek .smit img,.peek.lol .smit img{animation:none}}
+@media(prefers-reduced-motion:reduce){.onc img,.lol .onc img,.mascot img,.mascot.lol img,.peek .smit img,.peek.lol .smit img{animation:none}}
 /* bottom tabs */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
@@ -221,7 +226,7 @@ const days=[
   rows:[
   ['7:00 AM','Check out early, leave','Bags in the car. Checkout is “by 11”, so leaving early is fine.',{k:'bk'}],
   ['~8:10 AM','Ramgarh — breakfast','Kachori, chai. 30 min.',{k:'dr',tag:'1 h 10'}],
-  ['~9:30 AM','Tanot Mata Mandir','Shells fired at it in 1965 never exploded — some are on display. Get the border pass at the BSF desk. 45 min.',{k:'dr',tag:'50 min',img:'tanot',map:'Tanot Mata Mandir',todo:['Darshan at the temple','See the unexploded 1965 shells','Photo at the Vijay Stambh victory pillar','Tie a wish handkerchief like everyone does','Tea and snacks at the BSF canteen']}],
+  ['~9:30 AM','Tanot Mata Mandir','Shells fired at it in 1965 never exploded — some are on display. Get the border pass at the BSF desk. 45 min.',{k:'dr',tag:'50 min',img:'tanot',smit:1,map:'Tanot Mata Mandir',todo:['Darshan at the temple','See the unexploded 1965 shells','Photo at the Vijay Stambh victory pillar','Tie a wish handkerchief like everyone does','Tea and snacks at the BSF canteen']}],
   ['~10:45 AM','Babliyan border post','About 20 km past Tanot. It is not on Google Maps — the BSF at Tanot give the way with the pass. Pass + original IDs. 30 min.',{k:'dr',tag:'~30 min',todo:['Climb the watch tower and look across','Walk up to the border fence','Chat with the BSF jawans','Ask before taking photos']}],
   ['11:15 AM','Head back','Back through Tanot to Ramgarh.'],
   ['~12:35 PM','Lunch at Ramgarh','45 min.',{k:'dr',tag:'~1 h 20'}],
@@ -263,7 +268,7 @@ const base={thu:17,fri:18,sat:19,sun:20};
 const stamp=(id,t,o)=>{const m=/(\d{1,2})(?::(\d\d))?\s*(AM|PM)/.exec(t);if(!m)return '';return new Date(2026,11,base[id]+(o.next?1:0),+m[1]%12+(m[3]=='PM'?12:0),+(m[2]||0)).getTime()};
 const item=([t,h,p,o={}],id)=>`<div class="it ${o.k||''}" data-at="${stamp(id,t,o)}"><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(h)}">`:''}<div class="b">
  <div class="time"><span class="t">${t}</span>${o.k=='nt'?`<span class="tag nt">${I.moon}Drinks</span>`:''}${o.k=='dr'?`<span class="tag dr">${I.car}${o.tag} drive to here</span>`:''}${o.k=='bk'?'<span class="tag bk">Booked</span>':''}${o.k=='gap'?'<span class="tag gp">Gap</span>':''}</div>
- <h4>${h}</h4>${p?`<p>${p}</p>`:''}${o.todo?`<ul class="do">${o.todo.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${o.map?`<a class="map" href="${M(o.map)}">${I.pin}Open map</a>`:''}</div></div></div>`;
+ ${o.smit?`<button type="button" class="smit onc" aria-label="Make Smit giggle"><img src="img/doodle-smit.webp" alt="Doodle of Smit standing on the card, waving"></button>`:''}<h4>${h}</h4>${p?`<p>${p}</p>`:''}${o.todo?`<ul class="do">${o.todo.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${o.map?`<a class="map" href="${M(o.map)}">${I.pin}Open map</a>`:''}</div></div></div>`;
 
 const dayHtml=d=>`<section id="v-${d.id}" hidden>
  <div class="hero"><img src="img/${d.img}.jpg" alt="${esc(d.alt)}"><div class="cap"><div class="when">${d.when}</div><h2>${d.title}</h2><p>${d.note}</p></div></div>
@@ -342,14 +347,14 @@ const giggle=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(
 }catch(e){}};
 // Prep page Smit speaks a clip; if the clip is missing, he giggles instead
 let clipData=null,clipBuf=null,clipSrc=null;
-fetch('audio/smit.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>{clipData=a}).catch(()=>{});
+fetch('audio/smit2.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>{clipData=a}).catch(()=>{});
 const speak=async()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A||!clipData&&!clipBuf)return giggle();ac=ac||new A();await ac.resume();
  if(!clipBuf)clipBuf=await new Promise((ok,no)=>ac.decodeAudioData(clipData.slice(0),ok,no));
  if(clipSrc)try{clipSrc.stop()}catch(e){}
  const s=ac.createBufferSource();s.buffer=clipBuf;s.connect(ac.destination);s.start(ac.currentTime,.028);clipSrc=s}catch(e){giggle()}};
 // wake the sound system on the first touch anywhere, so the clip starts at full volume straight away
 addEventListener('pointerdown',()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();ac.resume();if(clipData&&!clipBuf)ac.decodeAudioData(clipData.slice(0),b=>{clipBuf=b},()=>{})}catch(e){}},{once:true});
-for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{b.closest('.peek')?speak():giggle();const m=b.closest('.mascot,.peek');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
+for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{b.closest('.peek')?speak():giggle();const m=b.closest('.mascot,.peek,.it');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
 // checklist memory (this phone only)
 let saved={};try{saved=JSON.parse(localStorage.getItem('jsl-ck')||'{}')}catch(e){}
 for(const c of document.querySelectorAll('.ck input')){c.checked=!!saved[c.id];c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('jsl-ck',JSON.stringify(saved))}catch(e){}})}
