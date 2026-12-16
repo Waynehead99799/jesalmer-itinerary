@@ -207,7 +207,7 @@ const days=[
   ['~11:45 AM','Back to the hotel, check in','As soon as a room is ready, 12 PM at the latest. Park the car — the rest of today is on foot. Sleep till 2:15 PM.',{k:'bk',map:'Hotel Jaisal Palace Jaisalmer'}],
   ['2:45 PM','Late lunch — Riddhi Siddhi','8-minute walk. Dal baati churma thali. Alternatives in the Food tab.',{map:'Riddhi Siddhi Restaurant Dedansar Rd Jaisalmer'}],
   ['3:45 PM','Patwon ki Haveli','A short walk. 45 minutes is enough: photos outside, then the one museum haveli (Kothari’s) up to the roof.',{img:'haveli',map:'Patwon ki Haveli Jaisalmer',todo:['Photos of the five carved fronts from the lane','Mirror-work rooms in the museum haveli','Roof for a view of the fort','Turbans, puppets and bags at the stalls outside']}],
-  ['4:45 PM','Jaisalmer Fort','10-minute walk from the haveli. Walk the lanes up to the ramparts.',{img:'fort',map:'Jaisalmer Fort',todo:['Walk in through the four big gates','Dussehra Chowk and the palace front','Cannon point for the view over the city','Shop the lanes: leather, mirror-work, silver','Stay for the sunset from a rooftop café']}],
+  ['4:45 PM','Jaisalmer Fort','A short walk from the haveli. Walk the lanes up to the ramparts.',{img:'fort',map:'Jaisalmer Fort',todo:['Walk in through the four big gates','Dussehra Chowk and the palace front','Cannon point for the view over the city','Shop the lanes: leather, mirror-work, silver','Stay for the sunset from a rooftop café']}],
   ['~5:55 PM','Sunset from the fort','Rooftop café on the west wall.'],
   ['~6:45 PM','Walk down from the fort','Browse the lanes on the way out. No need to go back to the hotel.'],
   ['7:15 PM','Dinner — Pol Haveli Rooftop','A short walk, 750 m from the hotel. Fort lit up in front. Veg menu. Eat properly, the drinks come after. Alternatives in the Food tab.',{map:'Pol Haveli Rooftop Restaurant Jaisalmer'}],
@@ -300,9 +300,11 @@ const prep=`<section id="v-prep" hidden>
 const P=(n,w,q)=>`<a class="pl" href="${M(q||n+' Jaisalmer')}"><span><b>${n}</b><small>${w}</small></span>${I.pin}</a>`;
 const meals=[
  ['Breakfast · Fri','Pyaaz kachori, mirchi bada, chai',[P('FatehChand Lekhraaj Kachori Wala','Fort Rd · the old kachori shop · opens 8 AM'),P('Dhanraj Ranmal Bhatia','Alternative · Fort Rd · snacks from 7 AM','Dhanraj Ranmal Bhatia Fort Rd Jaisalmer')]],
- ['Lunch · Fri','Dal baati churma, ker sangri, gatte',[P('Riddhi Siddhi Restaurant','Dedansar Rd · thali and dal baati · 4.5★ (3,199)'),P('Thali House','Alternative · Kalakar Colony, near Patwa Haveli · 4.8★','Thali house restaurant Kalakar colony Jaisalmer'),P("Desert Boy's Dhani",'Alternative · garden seating, veg · 4.2★')]],
+ ['Lunch · Fri','Dal baati churma, ker sangri, gatte',[P('Riddhi Siddhi Restaurant','Dedansar Rd · thali and dal baati · 4.5★ (3,199)'),P('Thali House','Alternative · Kalakar Colony, near Patwa Haveli · 4.8★','Thali house restaurant Kalakar colony Jaisalmer'),P("Desert Boy's Dhani",'Alternative · pure veg, garden seating · 4.2★')]],
  ['Sweets & lassi','Ghotua laddoo, makhaniya lassi',[P('Dhanraj Ranmal Bhatia','The ghotua laddoo shop · box for home','Dhanraj Ranmal Bhatia Geeta Ashram Rd Jaisalmer'),P('Lassi shop at the fort gate','Thick makhaniya lassi · it is the “Bhang Shop”, so say plain','Bhang Shop Jaisalmer fort gate')]],
  ['Dinner · Fri','Fort-view rooftop, 7:15 PM · paneer, ker sangri, gatte',[P('Pol Haveli Rooftop','Near Hanuman Chauraha · 4.9★ · shuts 10:30 PM · order from the veg menu','Pol Haveli Rooftop Restaurant Jaisalmer'),P('The Roof Lounge','Alternative · Gadisar Rd, fort view · 4.9★ (590)','The Roof Lounge Gadisar Rd Jaisalmer'),P('OTR – On The Road','Alternative · pure veg · 4.7★ (1,884) · till 11 PM','OTR On The Road Restaurant Jaisalmer'),P('Green Park Restaurant','Alternative · pure veg · 4.4★ (3,326) · till 11:30 PM','Green Park Restaurant Jaisalmer')]],
+ ['Lunch · Sun','In Jaisalmer, 12:30 PM, before the War Museum',[P('Thali House','Kalakar Colony · dal baati thali · 4.8★','Thali house restaurant Kalakar colony Jaisalmer'),P("Desert Boy's Dhani",'Alternative · pure veg, garden seating · 4.2★')]],
+ ['Dinner · Sun','On the drive home, about 7:20 PM',[P('Choudhary Hotel, Barmer','On the left going home · open 24 hours · 4.8★','Choudhary Hotel and Restaurant Jaisalmer Radhanpur Rd Barmer')]],
  ['Sat on the road','Ramgarh both ways',[P('Ramgarh market','Kachori and chai going, simple thali coming back','Ramgarh Jaisalmer Rajasthan')]],
 ];
 const drink=[['Buy on Fri, ~10:45 AM','For both nights, straight after the lake. Shops open ~10 AM and shut at 8 PM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.']];
@@ -320,9 +322,9 @@ const food=`<section id="v-food" hidden>
    <div class="panel dark"><b>Fri · in the hotel room</b><p>Dinner out first at 7:15. Back by 8:45, drinks in the family room from 9 to 11. Ice and glasses from reception.</p></div>
    <div class="panel dark"><b>Sat · at the tent</b><p>First round at 6:20 after the camel safari, dinner at 8:30, DJ night, then back to the tent under the stars.</p></div>
   </div>
-  <h3 class="sec">Where to eat · all vegetarian</h3>
+  <h3 class="sec">Where to eat · vegetarian picks</h3>
   ${meals.map(m=>`<div class="panel meal"><b>${m[0]}</b><small>${m[1]}</small>${m[2].join('')}</div>`).join('')}
-  <div class="foot"><p>Ratings and hours are from Google Maps listings.</p></div>
+  <div class="foot"><p>Ratings and hours are from Google Maps listings. Listed as pure veg: OTR, Green Park, Desert Boy’s Dhani and our hotel. At the others, order from the veg menu.</p></div>
  </div></section>`;
 document.getElementById('app').innerHTML=prep+food+days.map(dayHtml).join('');
 document.getElementById('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}" id="tab-${t[0]}">${t[2][0]=='<'?t[2]:`<b>${t[2]}</b>`}${t[1]}</a>`).join('');
@@ -338,15 +340,13 @@ const giggle=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
   o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.13);t+=.125+i*.008}
 }catch(e){}};
-// Prep page Smit speaks a clip (with a fade-out); if the clip is missing, he giggles instead
+// Prep page Smit speaks a clip; if the clip is missing, he giggles instead
 let clipData=null,clipBuf=null,clipSrc=null;
 fetch('audio/smit.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>{clipData=a}).catch(()=>{});
 const speak=async()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A||!clipData&&!clipBuf)return giggle();ac=ac||new A();await ac.resume();
  if(!clipBuf)clipBuf=await new Promise((ok,no)=>ac.decodeAudioData(clipData.slice(0),ok,no));
  if(clipSrc)try{clipSrc.stop()}catch(e){}
- const skip=.028,s=ac.createBufferSource(),g=ac.createGain(),d=clipBuf.duration-skip,f=Math.min(1.2,d*.4),t=ac.currentTime;
- s.buffer=clipBuf;g.gain.value=1;g.gain.setValueAtTime(1,t+d-f);g.gain.linearRampToValueAtTime(0,t+d);
- s.connect(g);g.connect(ac.destination);s.start(t,skip);clipSrc=s}catch(e){giggle()}};
+ const s=ac.createBufferSource();s.buffer=clipBuf;s.connect(ac.destination);s.start(ac.currentTime,.028);clipSrc=s}catch(e){giggle()}};
 // wake the sound system on the first touch anywhere, so the clip starts at full volume straight away
 addEventListener('pointerdown',()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();ac.resume();if(clipData&&!clipBuf)ac.decodeAudioData(clipData.slice(0),b=>{clipBuf=b},()=>{})}catch(e){}},{once:true});
 for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{b.closest('.peek')?speak():giggle();const m=b.closest('.mascot,.peek');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
