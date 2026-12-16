@@ -263,7 +263,6 @@ const meals=[
  ['Sat on the road','Ramgarh both ways',[P('Ramgarh market','Kachori and chai going, simple thali coming back','Ramgarh Jaisalmer Rajasthan')]],
 ];
 const drink=[['Buy on Fri, ~3:40 PM','For both nights. Shops shut at 8 PM and open ~10 AM, and we leave at 7 on Sat.'],['Pay MRP','Rajasthan prices are fixed and printed on the bottle. Check the seal, ask for a bill, refuse “extra”.'],['Skip loose or local stuff','Sealed branded bottles only. Nothing from touts at the dunes.'],['Carry kit','Soda, water, disposable cups, namkeen, a bottle opener. Ice from the hotel and the camp.'],['Check with the camp','Ask if our own bottles are fine at the tent. Keep them in bags at the hotel reception.'],['Nothing back to Gujarat','Dry state, cars are checked at the border. Finish it or leave it.']];
-const how=[['Eat first','Never on an empty stomach. Namkeen out before the first pour.'],['One water per drink','Dry desert air dehydrates fast.'],['Slow and steady','About one drink an hour. No shots races.'],['Stay warm','Alcohol feels warm but cools you down. Jackets on at the bonfire.'],['Stay together','No walking off into the dunes alone at night.'],['Drivers','Fri: one or two, done by 11 — we drive at 7. Sat: Sunday’s two drivers stop by midnight and keep it light.'],['Keep it down','Shared walls at the hotel, cloth walls at the camp.']];
 const rows2=a=>`<ul class="ck panel">${a.map(x=>`<li class="pl2"><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ul>`;
 const food=`<section id="v-food" hidden>
  <div class="hero"><img src="img/fort.jpg" alt="Jaisalmer Fort"><div class="cap"><div class="when">Both nights sorted</div><h2>Eat & drink</h2><p>Where to eat, what to buy, and drinks in the room and at the tent.</p></div></div>
@@ -276,7 +275,6 @@ const food=`<section id="v-food" hidden>
    <div class="panel dark"><b>Fri · in the hotel room</b><p>Dinner out first at 7:15. Back by 8:45, drinks in the family room from 9 to 11. Ice and glasses from reception. We drive at 7 AM, so tomorrow’s drivers go easy.</p></div>
    <div class="panel dark"><b>Sat · at the tent</b><p>First round at 6:15 after the camel safari, dinner at 8:30, DJ night, then back to the tent under the stars. The big night for everyone except Sunday’s two drivers.</p></div>
   </div>
-  <h3 class="sec">How to drink well</h3>${rows2(how)}
   <h3 class="sec">Where to eat · all vegetarian</h3>
   ${meals.map(m=>`<div class="panel meal"><b>${m[0]}</b><small>${m[1]}</small>${m[2].join('')}</div>`).join('')}
   <div class="foot"><p>Ratings and hours are from Google Maps listings.</p></div>
