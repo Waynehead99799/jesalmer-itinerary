@@ -150,8 +150,15 @@ section:not([hidden]){animation:in .28s ease}
 .mascot button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mascot.lol img{animation:lol .9s}
 @keyframes lol{10%,30%,50%,70%{transform:translateY(-4px) rotate(-5deg) scale(1.06)}20%,40%,60%,80%{transform:translateY(0) rotate(5deg) scale(1.06)}}
+.peek{position:relative}
+.peek .ck{position:relative;z-index:1}
+.peek .smit{all:unset;position:absolute;right:20px;top:-60px;width:84px;height:64px;overflow:hidden;line-height:0;cursor:pointer;border-radius:12px 12px 0 0}
+.peek .smit:focus-visible{outline:3px solid var(--gold)}
+.peek .smit img{width:84px;animation:peek 3.2s ease-in-out infinite}
+.peek.lol .smit img{animation:lol .9s}
+@keyframes peek{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0)}}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
-@media(prefers-reduced-motion:reduce){.mascot img,.mascot.lol img{animation:none}}
+@media(prefers-reduced-motion:reduce){.mascot img,.mascot.lol img,.peek .smit img,.peek.lol .smit img{animation:none}}
 /* bottom tabs */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
 nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
@@ -269,8 +276,7 @@ const prep=`<section id="v-prep" hidden>
  <div class="hero"><img src="img/hero.jpg" alt="A camel resting on the sand dunes at sunset"><div class="cap"><div class="when" id="count">Leaving Thu 17 Dec, 9 PM</div><h1>Jaisalmer, 17–20 Dec</h1><p>Six of us, our own car. Rest first, border when fresh, dunes to finish.</p></div></div>
  <div class="pad">
   <div class="sum home"><a href="#thu"><b>17</b><span>Thu</span><small>Night drive</small></a><a href="#fri"><b>18</b><span>Fri</span><small>Lake, fort</small></a><a href="#sat"><b>19</b><span>Sat</span><small>Border, camp</small></a><a href="#sun"><b>20</b><span>Sun</span><small>Home</small></a></div>
-  <div class="mascot"><button type="button" class="smit" aria-label="Make Smit giggle"><img src="img/doodle-smit.webp" alt="Doodle of Smit in a turban, waving with a cup of chai"></button><div><b>Smit is ready</b><span>Chai in hand, bag packed. Tap him for a giggle.</span></div></div>
-  <h3 class="sec">Before Thursday</h3>${ck(todo)}
+  <h3 class="sec">Before Thursday</h3><div class="peek"><button type="button" class="smit" aria-label="Make Smit giggle"><img src="img/doodle-smit.webp" alt="Doodle of Smit in a turban peeking over the checklist, waving"></button>${ck(todo)}</div>
   <h3 class="sec">Driving per day</h3>
   <div class="panel bars">${bars.map((b,i)=>`<div><b>${b[0]}</b><span><i style="width:${Math.max(3,b[1]/582*100)}%"></i>${Object.values(km)[i]}</span></div>`).join('')}</div>
   <h3 class="sec">Where we sleep</h3>
@@ -326,7 +332,7 @@ const giggle=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
   o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.13);t+=.125+i*.008}
 }catch(e){}};
-for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{giggle();const m=b.closest('.mascot');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
+for(const b of document.querySelectorAll('.smit'))b.addEventListener('click',()=>{giggle();const m=b.closest('.mascot,.peek');m.classList.remove('lol');void m.offsetWidth;m.classList.add('lol')});
 // checklist memory (this phone only)
 let saved={};try{saved=JSON.parse(localStorage.getItem('jsl-ck')||'{}')}catch(e){}
 for(const c of document.querySelectorAll('.ck input')){c.checked=!!saved[c.id];c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('jsl-ck',JSON.stringify(saved))}catch(e){}})}
