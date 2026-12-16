@@ -217,7 +217,7 @@ const days=[
  ]},
 ];
 const km={thu:'553 km · 9½ h',fri:'~10 km · all in town',sat:'~320 km · 6 h',sun:'~590 km · 10½ h'};
-const tabs=[['prep','Prep',I.list],['food','Food',I.fork],['thu','Thu','17'],['fri','Fri','18'],['sat','Sat','19'],['sun','Sun','20']];
+const tabs=[['prep','Prep',I.list],['thu','Thu','17'],['fri','Fri','18'],['sat','Sat','19'],['sun','Sun','20'],['food','Food',I.fork]];
 
 const item=([t,h,p,o={}])=>`<div class="it ${o.k||''}"><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(h)}">`:''}<div class="b">
  <div class="time"><span class="t">${t}</span>${o.k=='nt'?`<span class="tag nt">${I.moon}Drinks</span>`:''}${o.k=='dr'?`<span class="tag dr">${I.car}${o.tag} drive to here</span>`:''}${o.k=='bk'?'<span class="tag bk">Booked</span>':''}${o.k=='gap'?'<span class="tag gp">Gap</span>':''}</div>
